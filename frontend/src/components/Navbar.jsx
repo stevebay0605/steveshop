@@ -7,20 +7,31 @@ function Navbar() {
   const { getItemCount } = useContext(CartContext);
   const { settings } = useContext(SiteContext);
 
+  // Prepend backend URL to relative image paths
+  const getImageUrl = (imagePath) => {
+    if (!imagePath) return '/placeholder.jpg';
+    if (imagePath.startsWith('http')) return imagePath;
+    return `http://localhost:8000/${imagePath}`;
+  };
+
   return (
-    <nav className="navbar bg-base-100 shadow-lg sticky top-0 z-50">
+    <nav className="navbar bg-base-100 shadow-lg sticky top-0 z-50 ">
       <div className="container mx-auto px-4">
         <div className="navbar-start">
-          <Link to="/" className="btn btn-ghost normal-case text-xl">
-            {settings?.logo ? (
-              <img src={settings.logo} alt={settings.site_name} className="h-8 w-auto" />
-            ) : (
-              <span>{settings?.site_name || 'SteveShop'}</span>
+          <Link to="/" className="btn btn-ghost normal-case text-xl flex items-center gap-2">
+            {settings?.logo && (
+              <img
+                src={getImageUrl(settings.logo)}
+                alt={settings.site_name}
+                className="h-8 w-auto"
+                onError={(e) => e.target.style.display = 'none'}
+              />
             )}
+            <span>{settings?.site_name || 'SteveShop'}</span>
           </Link>
         </div>
 
-        <div className="navbar-center hidden lg:flex ">
+        <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">
             <li><Link to="/">Accueil</Link></li>
             <li><Link to="/products">Produits</Link></li>

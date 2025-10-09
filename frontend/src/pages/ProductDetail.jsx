@@ -33,6 +33,13 @@ function ProductDetail() {
     toast.success(`${quantity} x ${product.name} ajouté au panier !`);
   };
 
+  // Prepend backend URL to relative image paths
+  const getImageUrl = (imagePath) => {
+    if (!imagePath) return '/placeholder.jpg';
+    if (imagePath.startsWith('http')) return imagePath;
+    return `http://localhost:8000/${imagePath}`;
+  };
+
   if (loading) return (
     <div className="flex justify-center items-center min-h-screen">
       <span className="loading loading-spinner loading-lg"></span>
@@ -61,7 +68,7 @@ function ProductDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div className="card bg-base-100 shadow-xl">
             <figure className="px-4 pt-4">
-              <img src={product.image || '/placeholder.jpg'} alt={product.name} className="rounded-xl w-full h-96 object-cover" />
+              <img src={getImageUrl(product.image)} alt={product.name} className="rounded-xl w-full h-96 object-cover" />
             </figure>
           </div>
 

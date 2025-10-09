@@ -11,12 +11,19 @@ function ProductCard({ product }) {
     toast.success(`${product.name} ajouté au panier !`);
   };
 
+  // Prepend backend URL to relative image paths
+  const getImageUrl = (imagePath) => {
+    if (!imagePath) return '/placeholder.jpg';
+    if (imagePath.startsWith('http')) return imagePath;
+    return `http://localhost:8000/${imagePath}`;
+  };
+
   return (
     <div className="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
       <figure className="px-4 pt-4">
         <Link to={`/product/${product.slug}`}>
           <img
-            src={product.image || '/placeholder.jpg'}
+            src={getImageUrl(product.image)}
             alt={product.name}
             className="rounded-xl h-48 w-full object-cover"
           />

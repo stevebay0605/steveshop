@@ -21,6 +21,13 @@ function Home() {
     loadContent();
   }, []);
 
+  // Prepend backend URL to relative image paths
+  const getImageUrl = (imagePath) => {
+    if (!imagePath) return '/placeholder.jpg';
+    if (imagePath.startsWith('http')) return imagePath;
+    return `http://localhost:8000/${imagePath}`;
+  };
+
   if (loading) return (
     <div className="flex justify-center items-center min-h-screen">
       <span className="loading loading-spinner loading-lg"></span>
@@ -34,7 +41,7 @@ function Home() {
         <div className="carousel w-full">
           {content.banners.map((banner, index) => (
             <div key={banner.id} id={`slide${index}`} className="carousel-item relative w-full">
-              <img src={banner.image} alt={banner.title} className="w-full h-96 object-cover" />
+              <img src={getImageUrl(banner.image)} alt={banner.title} className="w-full h-96 object-cover" />
               <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
                 <div className="text-center text-white">
                   <h1 className="text-5xl font-bold mb-4">{banner.title}</h1>
@@ -71,5 +78,5 @@ function Home() {
     </div>
   );
 }
-
 export default Home;
+
