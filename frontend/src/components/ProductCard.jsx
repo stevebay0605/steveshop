@@ -1,44 +1,49 @@
 import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
-import './ProductCard.css';
+import { toast } from 'react-toastify';
 
 function ProductCard({ product }) {
   const { addToCart } = useContext(CartContext);
 
   const handleAddToCart = () => {
     addToCart(product, 1);
-    alert(`${product.name} ajouté au panier !`);
+    toast.success(`${product.name} ajouté au panier !`);
   };
 
   return (
-    <div className="product-card">
-      <Link to={`/product/${product.slug}`}>
-        <img 
-          src={product.image || '/placeholder.jpg'} 
-          alt={product.name} 
-        />
-      </Link>
+    <div className="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow">
+      <figure className="px-4 pt-4">
+        <Link to={`/product/${product.slug}`}>
+          <img
+            src={product.image || '/placeholder.jpg'}
+            alt={product.name}
+            className="rounded-xl h-48 w-full object-cover"
+          />
+        </Link>
+      </figure>
 
-      <div className="product-info">
-        <h3>
-          <Link to={`/product/${product.slug}`}>{product.name}</Link>
+      <div className="card-body">
+        <h3 className="card-title">
+          <Link to={`/product/${product.slug}`} className="hover:text-primary">
+            {product.name}
+          </Link>
         </h3>
-        
-        <p className="category">{product.category_name}</p>
-        
-        <div className="product-footer">
-          <span className="price">{product.price}€</span>
-          
+
+        <p className="text-sm text-gray-500">{product.category_name}</p>
+
+        <div className="card-actions justify-between items-center mt-4">
+          <span className="text-lg font-bold text-primary">{product.price}€</span>
+
           {product.stock > 0 ? (
-            <button 
+            <button
               onClick={handleAddToCart}
-              className="btn-add-cart"
+              className="btn btn-primary btn-sm"
             >
               Ajouter au panier
             </button>
           ) : (
-            <span className="out-of-stock">Rupture de stock</span>
+            <span className="text-red-500 text-sm">Rupture de stock</span>
           )}
         </div>
       </div>

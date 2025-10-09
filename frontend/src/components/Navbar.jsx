@@ -2,31 +2,43 @@ import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 import { SiteContext } from '../context/SiteContext';
-import './Navbar.css';
 
 function Navbar() {
   const { getItemCount } = useContext(CartContext);
   const { settings } = useContext(SiteContext);
 
   return (
-    <nav className="navbar">
-      <div className="container">
-        <Link to="/" className="logo">
-          {settings?.logo ? (
-            <img src={settings.logo} alt={settings.site_name} />
-          ) : (
-            <h1>{settings?.site_name || 'SteveShop'}</h1>
-          )}
-        </Link>
+    <nav className="navbar bg-base-100 shadow-lg sticky top-0 z-50">
+      <div className="container mx-auto px-4">
+        <div className="navbar-start">
+          <Link to="/" className="btn btn-ghost normal-case text-xl">
+            {settings?.logo ? (
+              <img src={settings.logo} alt={settings.site_name} className="h-8 w-auto" />
+            ) : (
+              <span>{settings?.site_name || 'SteveShop'}</span>
+            )}
+          </Link>
+        </div>
 
-        <ul className="nav-links">
-          <li><Link to="/">Accueil</Link></li>
-          <li><Link to="/products">Produits</Link></li>
-        </ul>
+        <div className="navbar-center hidden lg:flex ">
+          <ul className="menu menu-horizontal px-1">
+            <li><Link to="/">Accueil</Link></li>
+            <li><Link to="/products">Produits</Link></li>
+          </ul>
+        </div>
 
-        <Link to="/cart" className="cart-link">
-          🛒 Panier ({getItemCount()})
-        </Link>
+        <div className="navbar-end">
+          <Link to="/cart" className="btn btn-ghost btn-circle">
+            <div className="indicator">
+              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.1 5H19M7 13v8a2 2 0 002 2h10a2 2 0 002-2v-3" />
+              </svg>
+              {getItemCount() > 0 && (
+                <span className="badge badge-sm indicator-item">{getItemCount()}</span>
+              )}
+            </div>
+          </Link>
+        </div>
       </div>
     </nav>
   );
