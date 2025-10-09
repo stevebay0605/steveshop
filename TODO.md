@@ -1,32 +1,53 @@
-# Migration to Tailwind CSS + DaisyUI - TODO List
+# Frontend UI/UX Improvements
 
-## Completed Tasks
-- [x] Install Tailwind CSS, PostCSS, Autoprefixer, DaisyUI
-- [x] Configure tailwind.config.js with DaisyUI plugin
-- [x] Update index.css with Tailwind directives
-- [x] Refactor App.jsx layout with Tailwind classes
-- [x] Refactor Navbar.jsx to use DaisyUI navbar component
-- [x] Refactor ProductCard.jsx to use DaisyUI card component
-- [x] Refactor Products.jsx with grid layout and DaisyUI components
-- [x] Refactor Home.jsx with carousel and grid for featured products
-- [x] Refactor ProductDetail.jsx with card layout and DaisyUI elements
-- [x] Refactor Cart.jsx with responsive grid and cart items
-- [x] Refactor Checkout.jsx with form controls and summary card
-- [x] Refactor OrderConfirmation.jsx with hero layout
-- [x] Update SiteContext loading to use DaisyUI spinner
-- [x] Install react-toastify for notifications
-- [x] Add ToastContainer to App.jsx
+## Navbar
+- [x] Menu mobile hamburger
+- [x] Logo + texte côte à côte
+- [x] Animations hover
+- [x] Meilleure hiérarchie
 
-## Next Steps
-- [ ] Test the application by running the development server
-- [ ] Verify all pages render correctly with new styles
-- [ ] Check responsiveness on different screen sizes
-- [ ] Test user interactions (add to cart, checkout, etc.)
-- [ ] Ensure API calls work properly with new components
-- [ ] Remove old CSS files if no longer needed
+## Home
+- [x] Hero section attractive
+- [x] Bannières améliorées
+- [ ] Section produits phares avec animations
+- [x] Call-to-actions
 
-## Notes
-- All components now use Tailwind utility classes and DaisyUI components for a modern, professional look
-- Responsive design implemented with mobile-first approach
-- Consistent color scheme and typography throughout the app
-- Improved user experience with better loading states and notifications
+## ProductCard
+- [ ] Design moderne avec hover effects
+- [ ] Badges
+- [ ] Meilleure typographie
+- [ ] Micro-interactions
+
+## Products
+- [ ] Filtres améliorés (sidebar mobile)
+- [ ] Pagination
+- [ ] Tri
+- [ ] Loading states
+
+## ProductDetail
+- [ ] Galerie d'images
+- [ ] Onglets d'informations
+- [ ] Avis clients simulés
+- [ ] CTA améliorés
+
+## Cart
+- [ ] Design plus visuel
+- [ ] Quantités interactives
+- [ ] Résumé sticky
+- [ ] Animations
+
+## Checkout
+- [ ] Formulaire multi-étapes
+- [ ] Validation temps réel
+- [ ] Design plus professionnel
+
+## OrderConfirmation
+- [ ] Animation de succès
+- [ ] Résumé de commande
+- [ ] Next steps clairs
+
+## Layout global
+- [ ] Footer amélioré
+- [ ] Couleurs cohérentes
+- [ ] Animations de page
+- [ ] Responsive mobile-first
