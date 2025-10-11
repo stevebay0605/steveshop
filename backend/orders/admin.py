@@ -12,7 +12,7 @@ class OrderAdmin(admin.ModelAdmin):
     list_display = ['order_number', 'first_name', 'last_name', 'email', 'total_amount', 'status', 'created']
     list_filter = ['status', 'created']
     search_fields = ['order_number', 'email', 'first_name', 'last_name']
-    readonly_fields = ['order_number', 'created', 'updated']
+    readonly_fields = ['order_number', 'created', 'updated', 'user', 'email', 'first_name', 'last_name', 'phone', 'address', 'postal_code', 'city', 'total_amount', 'shipping_cost']
     inlines = [OrderItemInline]
     date_hierarchy = 'created'
     

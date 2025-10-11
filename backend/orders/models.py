@@ -66,4 +66,4 @@ class OrderItem(models.Model):
         return f'{self.quantity} x {self.product.name}'
     
     def get_cost(self):
-        return self.quantity * self.price
+        return self.quantity * (self.price or 0)

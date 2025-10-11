@@ -1,7 +1,11 @@
 from rest_framework import viewsets, status
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from decimal import Decimal
+from rest_framework.permissions import IsAuthenticated, AllowAny
+from rest_framework_simplejwt.views import TokenObtainPairView
+from django.contrib.auth.models import User
+from .serializers import UserSerializer, RegisterSerializer
 
 from products.models import Product, Category
 from orders.models import Order, OrderItem
@@ -37,6 +41,7 @@ class CategoryViewSet(viewsets.ReadOnlyModelViewSet):
     lookup_field = 'slug'
 
 @api_view(['POST'])
+@permission_classes([IsAuthenticated])
 def create_order(request):
     """
     Créer une commande - TOUTE la logique métier ici !
@@ -142,3 +147,67 @@ class PageViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Page.objects.filter(is_active=True)
     serializer_class = PageSerializer
     lookup_field = 'slug'
+
+@api_view(['POST'])
+def register(request):
+    """Inscription d'un nouveau client"""
+    serializer = RegisterSerializer(data=request.data)
+    if serializer.is_valid():
+        user = User.objects.create_user(
+            username=serializer.validated_data['username'],
+            email=serializer.validated_data['email'],
+            password=serializer.validated_data['password'],
+            first_name=serializer.validated_data['first_name'],
+            last_name=serializer.validated_data['last_name']
+        )
+        return Response({
+            'user': UserSerializer(user).data,
+            'message': 'Compte créé avec succès'
+        }, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['GET'])
+def get_user_profile(request):
+    """Récupérer le profil de l'utilisateur connecté"""
+    if not request.user.is_authenticated:
+        return Response(
+            {'error': 'Non authentifié'},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+    
+    serializer = UserSerializer(request.user)
+    return Response(serializer.data)
+
+@api_view(['PUT'])
+def update_user_profile(request):
+    """Mettre à jour le profil"""
+    if not request.user.is_authenticated:
+        return Response(
+            {'error': 'Non authentifié'},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+    
+    user = request.user
+    data = request.data
+    
+    user.first_name = data.get('first_name', user.first_name)
+    user.last_name = data.get('last_name', user.last_name)
+    user.email = data.get('email', user.email)
+    user.save()
+    
+    serializer = UserSerializer(user)
+    return Response(serializer.data)
+
+@api_view(['GET'])
+def get_user_orders(request):
+    """Historique des commandes de l'utilisateur"""
+    if not request.user.is_authenticated:
+        return Response(
+            {'error': 'Non authentifié'},
+            status=status.HTTP_401_UNAUTHORIZED
+        )
+    
+    orders = Order.objects.filter(user=request.user)
+    serializer = OrderSerializer(orders, many=True)
+    return Response(serializer.data)
+    
